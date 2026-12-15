@@ -30,3 +30,13 @@ test('nebius parse: falls back on error instead of hanging', async () => {
   assert.equal(meta.source, 'keyword-fallback');
   assert.equal(parsed.dishes[0].category, 'salad');
 });
+
+test('model nut tag is dropped when the dish name has no nut', async () => {
+  const { parseMessage } = await import('../src/nebius.js');
+  process.env.NEBIUS_API_KEY = 'k'; process.env.NEBIUS_MODEL_ID = 'm';
+  const body = { model: 'm', usage: { completion_tokens: 5 }, choices: [{ message: { content: JSON.stringify({ dishes: [{ name: 'Pumpkin Pie', category: 'dessert', contains: ['nuts', 'gluten'] }, { name: 'Pecan Pie', category: 'dessert', contains: ['nuts'] }] }) } }] };
+  const fetchImpl = async () => ({ ok: true, json: async () => body });
+  const r = await parseMessage('pumpkin pie and pecan pie', { fetchImpl });
+  assert.deepEqual(r.parsed.dishes[0].contains, ['gluten']);
+  assert.deepEqual(r.parsed.dishes[1].contains, ['nuts']);
+});
