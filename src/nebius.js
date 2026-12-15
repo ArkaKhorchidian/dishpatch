@@ -22,7 +22,7 @@ Return ONLY a JSON object with these keys:
 - "restrictions": the SENDER's own needs, subset of ${JSON.stringify(RESTRICTIONS)}.
 - "name": the sender's first name if they state it, else null.
 If they only name a course and no dish ("I'll do a main instead", "I can bring a side"), return an empty "dishes" array - do not invent a dish called "Main".
-Be realistic about "contains": pecan pie -> ["nuts","gluten","eggs","dairy"]; pumpkin pie -> ["gluten","eggs","dairy"] (no nuts); mac and cheese -> ["dairy","gluten"]; wine -> ["alcohol"]; turkey -> ["meat"]; green salad -> [].`;
+Be realistic about "contains": pecan pie -> ["nuts","gluten","eggs","dairy"]; pumpkin pie -> ["gluten","eggs","dairy"] (no nuts); pesto pasta -> ["nuts","dairy","gluten"]; mac and cheese -> ["dairy","gluten"]; wine -> ["alcohol"]; turkey -> ["meat"]; green salad -> [].`;
 
 const EXAMPLES = [
   ['prob bringing grandmas stuffing lol + wine. im veggie - Maya',
@@ -48,7 +48,7 @@ function clean(raw) {
         return {
           name,
           category: CATEGORIES.includes(d.category) ? d.category : categorize(name),
-          contains: Array.isArray(d.contains) ? trustNuts(name, d.contains.filter((x) => ALLERGENS.includes(x))) : containsOf(name),
+          contains: Array.isArray(d.contains) ? d.contains.filter((x) => ALLERGENS.includes(x)) : containsOf(name),
         };
       });
   }
@@ -135,7 +135,3 @@ export async function checkModel({ fetchImpl = fetch } = {}) {
   }
 }
 
-// A false nut warning makes people ignore real ones, so only keep "nuts" when the dish name names a nut.
-function trustNuts(name, contains) {
-  return contains.includes('nuts') && !containsOf(name).includes('nuts') ? contains.filter((x) => x !== 'nuts') : contains;
-}
