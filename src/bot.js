@@ -218,14 +218,28 @@ async function handleInner({ senderId, chatId, text }, { store, parse, number = 
 
     let added = [];
     if (parsed.dishes.length) {
-      if (parsed.intent === 'change_dish') {
+      // guest.pendingSwap: they said "a main instead" last turn without naming it. This is the name.
+      if (parsed.intent === 'change_dish' || guest.pendingSwap) {
         // Replace what Dishpatch pushed back on; otherwise the most recent dish.
-        const drop = guest.lastFlagged?.length ? guest.lastFlagged : guest.dishes.slice(-1).map((d) => d.name);
+        const drop = guest.pendingSwap?.drop?.length ? guest.pendingSwap.drop
+          : (guest.lastFlagged?.length ? guest.lastFlagged : guest.dishes.slice(-1).map((d) => d.name));
         guest.dishes = guest.dishes.filter((d) => !drop.includes(d.name));
       }
+      // A dish promised as "a main" lands in that slot even when the keyword parser can't place it.
+      if (guest.pledge) for (const d of parsed.dishes) if (d.category === 'other') d.category = guest.pledge;
+      guest.pendingSwap = null;
+      guest.pledge = null;
       added = parsed.dishes.filter((d) => !guest.dishes.some((m) => sameDish(m.name, d.name)));
       guest.dishes.push(...added);
       guest.lastAdded = added.map((d) => d.name);
+    }
+    // No dish named, just a slot ("I'll do a main instead") - remember it for the next message.
+    const pledged = parsed.dishes.length ? null : parsed.category || null;
+    if (pledged) {
+      guest.pledge = pledged;
+      guest.pendingSwap = parsed.intent === 'change_dish'
+        ? { drop: guest.lastFlagged?.length ? guest.lastFlagged : guest.dishes.slice(-1).map((d) => d.name) }
+        : null;
     }
     const evaluation = added.length ? evaluateAddition(ev, person.id, added) : null;
     if (evaluation) {
@@ -246,6 +260,9 @@ async function handleInner({ senderId, chatId, text }, { store, parse, number = 
       const said = describeEvaluation(ev, evaluation, guest.name);
       if (said) lines.push(said);
       else lines.push(needLine(ev));
+    } else if (pledged) {
+      const swap = guest.pendingSwap?.drop?.length ? ` I'll swap out ${guest.pendingSwap.drop.join(' and ').toLowerCase()} once you do.` : '';
+      lines.push(`${CATEGORY_EMOJI[pledged]} A ${CATEGORY_LABEL[pledged]} it is - what are you making?${swap}`);
     } else if (parsed.restrictions.length) {
       lines.push(`Noted: ${parsed.restrictions.map((r) => RESTRICTION_LABEL[r]).join(', ')}. I'll make sure the host knows. What are you bringing?`);
       for (const x of allergyConflicts(ev).filter((c) => c.guest === guest.name && newAllergies.includes(c.restriction))) {
@@ -254,7 +271,7 @@ async function handleInner({ senderId, chatId, text }, { store, parse, number = 
     } else {
       lines.push('Tell me what you\'re bringing, like "mac and cheese and a salad". Text STATUS to see the menu.');
     }
-    if (parsed.restrictions.length && added.length) lines.push(`Noted: ${parsed.restrictions.map((r) => RESTRICTION_LABEL[r]).join(', ')} 👍`);
+    if (parsed.restrictions.length && (added.length || pledged)) lines.push(`Noted: ${parsed.restrictions.map((r) => RESTRICTION_LABEL[r]).join(', ')} 👍`);
     // A guest who just told us about an allergy hears about dishes that already clash with it.
     for (const x of allergyConflicts(ev).filter((c) => c.guest === guest.name && newAllergies.includes(c.restriction))) {
       lines.push(`Heads up: ${x.by} is bringing ${x.dish.toLowerCase()}, which has ${x.allergen}. I've flagged it to the host.`);

@@ -21,6 +21,7 @@ Return ONLY a JSON object with these keys:
 - "dishes": array of {"name": short dish name in Title Case, "category": one of ${JSON.stringify(CATEGORIES)}, "contains": subset of ${JSON.stringify(ALLERGENS)} that the dish typically contains}. Split separate items ("pie and wine" = 2 dishes). Don't invent dishes.
 - "restrictions": the SENDER's own needs, subset of ${JSON.stringify(RESTRICTIONS)}.
 - "name": the sender's first name if they state it, else null.
+If they only name a course and no dish ("I'll do a main instead", "I can bring a side"), return an empty "dishes" array - do not invent a dish called "Main".
 Be realistic about "contains": pecan pie -> ["nuts","gluten","eggs","dairy"]; mac and cheese -> ["dairy","gluten"]; wine -> ["alcohol"]; turkey -> ["meat"]; green salad -> [].`;
 
 const EXAMPLES = [
@@ -108,8 +109,9 @@ export async function parseMessage(text, { fetchImpl = fetch } = {}) {
     telemetry.calls++;
     telemetry.last = { ...meta, ok: true, at: new Date().toISOString() };
     const parsed = clean(json);
-    // Nebius reads intent; the keyword layer still supplies headcount/date for host setup.
-    return { parsed: { ...parsed, headcount: base.headcount, date: base.date }, meta };
+    // Nebius reads intent; the keyword layer still supplies headcount/date for host setup,
+    // and the bare-category pledge ("a main instead") when the model named no dish.
+    return { parsed: { ...parsed, headcount: base.headcount, date: base.date, category: parsed.dishes.length ? null : base.category }, meta };
   } catch (err) {
     telemetry.fallbacks++;
     telemetry.last = { source: 'nebius', model, ok: false, error: String(err.message || err).slice(0, 160), latency_ms: Math.round(performance.now() - t0), at: new Date().toISOString() };

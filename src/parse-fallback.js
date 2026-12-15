@@ -86,13 +86,43 @@ function stripNoise(text) {
     .replace(/\b(allergic to [a-z ]+|[a-z]+ allergy|no (meat|dairy|gluten|nuts|alcohol)|gluten[- ]free|dairy[- ]free)\b/gi, '');
 }
 
-export function dishesOf(text) {
-  const cleaned = stripNoise(text);
-  return cleaned
+// Bare category words name a slot, not a dish: "a main instead", "sides", "dessert".
+// They become a pledge the bot asks about, never a dish called "Main" on the host board.
+const BARE_CATEGORY = [
+  ['main', /^(?:main|mains|main course|main dish|entree|entr\u00e9e|entrees)$/i],
+  ['side', /^(?:side|sides|side dish|side dishes)$/i],
+  ['salad', /^(?:salad|salads)$/i],
+  ['appetizer', /^(?:appetizers?|apps?|starters?|hors d'?oeuvres?)$/i],
+  ['bread', /^(?:breads?)$/i],
+  ['dessert', /^(?:desserts?|sweets)$/i],
+  ['drink', /^(?:drinks?|beverages?)$/i],
+];
+
+function bareCategory(segment) {
+  for (const [cat, re] of BARE_CATEGORY) if (re.test(segment)) return cat;
+  return null;
+}
+
+function segmentsOf(text) {
+  return stripNoise(text)
     .split(/\s*(?:,|;|\+|&|\band\b|\bplus\b|\balso\b|\n|\.(?=\s|$))\s*/i)
     .map((s) => s.replace(/^\s*(a|an|some|the|my|our)\s+/i, '').replace(/[!?.]+$/g, '').trim())
-    .filter((s) => s.length >= 3 && /[a-z]/i.test(s) && categorize(s) !== 'other')
+    .filter((s) => s.length >= 3 && /[a-z]/i.test(s));
+}
+
+export function dishesOf(text) {
+  return segmentsOf(text)
+    .filter((s) => !bareCategory(s) && categorize(s) !== 'other')
     .map((s) => ({ name: s.charAt(0).toUpperCase() + s.slice(1), category: categorize(s), contains: containsOf(s) }));
+}
+
+/** A slot the sender committed to without naming a dish ("I'll do a main instead"). */
+export function categoryOf(text) {
+  for (const s of segmentsOf(text)) {
+    const cat = bareCategory(s);
+    if (cat) return cat;
+  }
+  return null;
 }
 
 export function fallbackParse(text) {
@@ -102,13 +132,15 @@ export function fallbackParse(text) {
   if (/\b(instead|switch(ing)? to|change (it )?to|actually)\b/i.test(t)) intent = 'change_dish';
   if (/\b(can'?t make it|not coming|cancel|drop me)\b/i.test(t)) intent = 'leave';
   const dishes = dishesOf(t);
+  const category = dishes.length ? null : categoryOf(t);
   const restrictions = restrictionsOf(t);
-  if (!dishes.length && !restrictions.length && intent === 'add_dish') intent = 'chitchat';
+  if (!dishes.length && !restrictions.length && !category && intent === 'add_dish') intent = 'chitchat';
   const headcount = (lower.match(/\b(\d{1,3})\s*(people|ppl|guests|of us|adults|person)\b/) || [])[1];
   const dateMatch = t.match(/\b(dec(?:ember)?\.?\s*\d{1,2}(?:st|nd|rd|th)?|\d{1,2}\/\d{1,2}|christmas(?: eve| day)?|new year'?s(?: eve| day)?|tomorrow|tonight|(?:this |next )?(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/i);
   return {
     intent,
     dishes,
+    category,
     restrictions,
     name: nameOf(t),
     headcount: headcount ? Number(headcount) : null,

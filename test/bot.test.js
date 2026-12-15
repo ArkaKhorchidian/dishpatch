@@ -104,3 +104,33 @@ test('"instead" replaces only the dish that was pushed back on', async () => {
   const ev = await store.get('e:DEMO-M');
   assert.deepEqual(ev.guests.m.dishes.map((d) => d.name).sort(), ['Green salad', 'Roast chicken']);
 });
+
+test('a bare course swaps when the dish name arrives next', async () => {
+  const { say, store } = harness();
+  await say('n', 'pumpkin pie and wine');            // demo: both are duplicates
+  const ask = await say('n', "actually I'll bring a main instead");
+  assert.match(ask.replies[0], /what are you making/i);
+  assert.match(ask.replies[0], /swap out/i);
+  let ev = await store.get('e:DEMO-N');
+  assert.deepEqual(ev.guests.n.dishes.map((d) => d.name), ['Pumpkin pie', 'Wine']); // nothing dropped yet
+
+  const done = await say('n', 'roast chicken');
+  assert.match(done.replies[0], /Roast chicken/);
+  ev = await store.get('e:DEMO-N');
+  assert.deepEqual(ev.guests.n.dishes.map((d) => d.name), ['Roast chicken']);
+  assert.equal(ev.guests.n.dishes[0].category, 'main');
+});
+
+test('a bare course is never a dish on the board', async () => {
+  const p = fallbackParse("I'll do a side instead");
+  assert.deepEqual(p.dishes, []);
+  assert.equal(p.category, 'side');
+  assert.equal(p.intent, 'change_dish');
+  const q = fallbackParse('bringing dessert');
+  assert.deepEqual(q.dishes, []);
+  assert.equal(q.category, 'dessert');
+  // A real dish still wins over the course word it contains.
+  const r = fallbackParse('green salad');
+  assert.deepEqual(r.dishes.map((d) => d.name), ['Green salad']);
+  assert.equal(r.category, null);
+});
