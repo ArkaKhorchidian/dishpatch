@@ -194,7 +194,8 @@ export function describeEvaluation(event, ev, guestName) {
     lines.push(`And ${missing}. Could you bring a ${CATEGORY_LABEL[g.category]} instead? Just text what you'd make.`);
   }
   for (const x of ev.conflicts) {
-    lines.push(`⚠️ ${x.guest} has a ${RESTRICTION_LABEL[x.restriction]}. Please label your ${x.dish.toLowerCase()} (it has ${ALLERGEN_WORD[x.allergen]}).`);
+    const warn = `⚠️ ${x.guest} has a ${RESTRICTION_LABEL[x.restriction]}. Please label your ${x.dish.toLowerCase()} (it has ${ALLERGEN_WORD[x.allergen]}).`;
+    if (!lines.includes(warn)) lines.push(warn);
   }
   return lines.join('\n');
 }
