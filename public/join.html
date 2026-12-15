@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join {{TITLE}} · Dishpatch</title>
+<meta property="og:title" content="You're invited: {{TITLE}}">
+<meta property="og:description" content="Tap to tell the host what you're bringing. One text, no app.">
+<script defer src="https://app.merryshipmas.com/u.js" data-project="{{MS_PROJECT}}"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fbf6ee; color: #1d2a22; font: 17px/1.5 Inter, system-ui, sans-serif; padding: 24px; box-sizing: border-box; }
+  .card { max-width: 420px; width: 100%; background: #fffdf8; border: 1px solid #e6dccb; border-radius: 22px; padding: 32px 26px; text-align: center; }
+  .e { font-size: 44px; }
+  h1 { font: 700 30px/1.15 Fraunces, serif; margin: 10px 0 8px; }
+  p { color: #5d6b62; margin: 0 0 22px; }
+  a.btn { display: block; background: #1f4d36; color: #fff; text-decoration: none; font-weight: 600; padding: 16px; border-radius: 14px; font-size: 18px; }
+  .code { margin-top: 16px; font-size: 14px; color: #5d6b62; }
+  .code b { font-family: ui-monospace, Menlo, monospace; color: #1d2a22; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="e">🍽️</div>
+    <h1>{{TITLE}}</h1>
+    <p>Tap below and send the text that pops up. Then tell Dishpatch what you're bringing, in your own words.</p>
+    <a class="btn" href="{{JOIN_HREF}}">💬 Text DINNER {{CODE}}</a>
+    <div class="code">or text <b>DINNER {{CODE}}</b> to <b>{{NUMBER}}</b></div>
+  </div>
+</body>
+</html>
