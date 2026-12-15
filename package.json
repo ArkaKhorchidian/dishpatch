@@ -1,6 +1,6 @@
 {
   "name": "dishpatch",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Holiday dinner coordinator that lives in iMessage (Linq + Nebius Token Factory). Merry Shipmas 2026.",
   "type": "module",
   "main": "src/server.js",

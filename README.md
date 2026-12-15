@@ -4,6 +4,8 @@
 
 Merry Shipmas 2026 · Linq challenge · Nebius + Shelled AI power-ups.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ArkaKhorchidian/dishpatch)
+
 ## How a conversation goes
 
 ```

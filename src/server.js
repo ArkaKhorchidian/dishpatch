@@ -20,7 +20,7 @@ import { defaultStore } from './store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(__dirname, '..', 'public');
-const VERSION = process.env.APP_VERSION || '0.1.0';
+const VERSION = process.env.APP_VERSION || '1.0.0';
 
 const config = () => ({
   number: process.env.LINQ_PHONE_NUMBER || '',
