@@ -4,200 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dishpatch · holiday dinners, sorted over text</title>
-<meta name="description" content="Dishpatch is the holiday dinner coordinator that lives in iMessage. No app, no signup, no 4th pie.">
-<meta name="theme-color" content="#0f2a1d">
+<meta name="description" content="Dishpatch is the holiday dinner coordinator that lives in iMessage. No app, no signup, no fourth pie.">
+<meta property="og:title" content="Dishpatch: nobody brings the fourth pie">
+<meta property="og:description" content="A holiday dinner coordinator that lives in iMessage. Guests text what they're bringing; the menu sorts itself out.">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f3d2b'/%3E%3Cpath d='M8 5h16v20l-2.7-2-2.6 2-2.7-2-2.7 2-2.6-2L8 25z' fill='%23fbfbf7'/%3E%3Cpath d='M11 10h10M11 14h10' stroke='%23111' stroke-width='1.6'/%3E%3Cpath d='M11 18h7' stroke='%23d0312d' stroke-width='1.6'/%3E%3C/svg%3E">
 <script defer src="https://app.merryshipmas.com/u.js" data-project="{{MS_PROJECT}}"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Layout idea: a kitchen pass. The dinner is an order ticket; texts come in on the left, the ticket prints on the right. */
   :root {
-    --cream: #fbf6ee; --paper: #fffdf8; --ink: #17231c; --muted: #5d6b62; --line: #e8dfcf;
-    --pine: #0f2a1d; --pine-2: #1f4d36; --pine-3: #2d6a4c; --berry: #c8323c; --berry-2: #e0525b; --gold: #e2b54a;
-    --blue: #0a84ff; --grey: #e9e9eb;
+    --wall: #0f3d2b;      /* the green behind the pass */
+    --paper: #fbfbf7;     /* ticket stock */
+    --page: #eef0ea;      /* body */
+    --ink: #14171a;
+    --soft: #5a625c;
+    --rule: #cfd4cb;
+    --red: #d0312d;       /* second ink on a kitchen printer: allergies and shortages only */
+    --blue: #0a84ff;      /* iMessage */
+    --display: Archivo, "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.55 var(--display); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+  h1, h2 { font-family: var(--display); font-stretch: 70%; font-weight: 850; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-  /* ---------- Hero ---------- */
-  .hero-band { position: relative; overflow: hidden; color: #f4efe4;
-    background:
-      radial-gradient(900px 500px at 85% -10%, rgba(226,181,74,.18), transparent 60%),
-      radial-gradient(700px 500px at -10% 110%, rgba(200,50,60,.22), transparent 60%),
-      linear-gradient(160deg, #0f2a1d 0%, #143823 55%, #0c2016 100%); }
-  .snow { position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background-image:
-      radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 90px 120px, #fff 50%, transparent 51%),
-      radial-gradient(2.5px 2.5px at 160px 60px, #fff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 230px 170px, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 300px 90px, #fff 50%, transparent 51%);
-    background-size: 320px 220px; animation: snow 22s linear infinite; }
-  @keyframes snow { to { background-position: 60px 440px; } }
-  header { position: relative; padding: 24px 0 0; display: flex; align-items: center; justify-content: space-between; }
-  .logo { font: 700 23px Fraunces, serif; letter-spacing: -0.01em; display: flex; gap: 10px; align-items: center; }
-  .logo .mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 19px;
-    background: linear-gradient(145deg, var(--berry-2), var(--berry)); box-shadow: 0 6px 16px rgba(200,50,60,.35); }
-  .pill { font-size: 13px; color: #cfe0d4; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 6px 14px; background: rgba(255,255,255,.06); display: inline-flex; gap: 8px; align-items: center; }
-  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+  /* ---------- Cover ---------- */
+  .cover { background: var(--wall); color: #f3f5ee; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0 0; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .mark { font: 900 22px var(--display); font-stretch: 62%; letter-spacing: .04em; text-decoration: none; }
+  .top nav { display: flex; gap: 22px; }
+  .top nav a { text-decoration: none; opacity: .75; }
+  .top nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .hero { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 44px; padding: 58px 0 0; align-items: start; }
+  h1 { font-size: clamp(54px, 7.4vw, 104px); line-height: .88; text-transform: uppercase; }
+  h1 s { text-decoration-color: var(--red); text-decoration-thickness: .09em; }
+  .lede { font-size: 20px; line-height: 1.45; max-width: 31em; margin: 28px 0 30px; color: #d5ddd2; }
+  .go { display: flex; align-items: stretch; gap: 16px; flex-wrap: wrap; }
+  .btn { display: inline-flex; flex-direction: column; justify-content: center; background: var(--paper); color: var(--ink); text-decoration: none; padding: 14px 24px 13px; border-radius: 4px; }
+  .btn b { font: 850 26px/1 var(--display); font-stretch: 70%; text-transform: uppercase; letter-spacing: .01em; }
+  .btn span { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; margin-top: 5px; color: var(--soft); }
+  .btn:hover { background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+  .scan { display: flex; gap: 12px; align-items: center; font: 500 12px/1.45 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #c3cec2; }
+  .scan svg { width: 72px; height: 72px; background: #fff; border-radius: 4px; display: block; }
+  .also { margin: 22px 0 64px; font: 500 13px/1.7 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #a9b8aa; }
+  .also a { color: #f3f5ee; text-underline-offset: 4px; }
 
-  .hero { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; padding: 64px 0 84px; }
-  .eyebrow { display: inline-block; font: 600 12px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
-  h1 { font: 700 clamp(40px, 5.2vw, 62px)/1.02 Fraunces, serif; letter-spacing: -0.025em; margin: 0 0 22px; color: #fff; }
-  h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
-  .lede { font-size: 19px; color: #c8d6cc; max-width: 36ch; margin: 0 0 32px; }
-  .cta-row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-  .start { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(145deg, var(--berry-2), var(--berry)); color: #fff; text-decoration: none;
-    font-weight: 700; font-size: 19px; padding: 18px 30px; border-radius: 18px; box-shadow: 0 14px 30px rgba(200,50,60,.4), inset 0 1px 0 rgba(255,255,255,.25);
-    transition: transform .15s ease, box-shadow .15s ease; }
-  .start:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(200,50,60,.5), inset 0 1px 0 rgba(255,255,255,.25); }
-  .start small { font-weight: 500; opacity: .85; font-size: 14px; }
-  .qr-card { display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 10px 16px 10px 10px; }
-  .qr-card .qr { width: 84px; height: 84px; border-radius: 10px; display: block; background: #fff; }
-  .qr-card b { display: block; color: #fff; font-size: 15px; }
-  .qr-card span { font-size: 13px; color: #b9c9be; }
-  .number { margin-top: 18px; font-size: 15px; color: #b9c9be; }
-  .number b { color: #fff; }
-  .alt { margin-top: 8px; font-size: 15px; color: #b9c9be; }
-  .alt a { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); }
-  .alt a:hover { border-color: var(--gold); }
+  /* The pass: a rail with the ticket tucked under it, and the thread beside it */
+  .pass { position: relative; padding-bottom: 46px; }
+  .rail { height: 16px; background: #1b1e20; border-top: 2px solid #4b5156; border-radius: 2px; position: relative; z-index: 2; box-shadow: 0 6px 10px rgba(0,0,0,.3); }
+  .scene { display: grid; grid-template-columns: minmax(0, 1fr) 262px; gap: 16px; padding-left: 14px; align-items: start; }
+  .hang { filter: drop-shadow(0 16px 14px rgba(0,0,0,.38)); transform-origin: top center; transform: rotate(-1.1deg); margin-top: -6px; }
 
-  /* ---------- Phone ---------- */
-  .phone-wrap { position: relative; }
-  .phone-wrap::before { content: ""; position: absolute; inset: 8% -6% -4% 6%; background: radial-gradient(closest-side, rgba(226,181,74,.25), transparent); filter: blur(20px); }
-  .phone { position: relative; background: #fff; border-radius: 46px; border: 11px solid #0b0b0c; box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08);
-    max-width: 370px; margin-left: auto; overflow: hidden; transform: rotate(1.5deg); }
-  .notch { width: 110px; height: 28px; background: #0b0b0c; border-radius: 0 0 18px 18px; margin: 0 auto; }
-  .chat-head { text-align: center; padding: 6px 0 12px; border-bottom: 1px solid #eee; background: #f7f7f8; }
-  .avatar { width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: linear-gradient(145deg, var(--berry-2), var(--berry)); }
-  .chat-head b { font-size: 12px; color: #111; font-weight: 600; }
-  .chat { padding: 12px 14px 22px; min-height: 420px; }
-  .bubble { max-width: 82%; padding: 8px 13px; border-radius: 19px; margin: 6px 0; font-size: 14px; line-height: 1.38; white-space: pre-wrap; word-wrap: break-word; }
-  .me { background: var(--blue); color: #fff; margin-left: auto; border-bottom-right-radius: 6px; }
-  .bot { background: var(--grey); color: #111; border-bottom-left-radius: 6px; }
-  .chat .bubble { opacity: 0; transform: translateY(8px) scale(.98); animation: pop .45s cubic-bezier(.2,.8,.2,1) forwards; }
-  .chat .bubble:nth-child(1) { animation-delay: .3s } .chat .bubble:nth-child(2) { animation-delay: 1.1s }
-  .chat .bubble:nth-child(3) { animation-delay: 2.1s } .chat .bubble:nth-child(4) { animation-delay: 3.0s }
-  .chat .bubble:nth-child(5) { animation-delay: 4.1s } .chat .bubble:nth-child(6) { animation-delay: 5.0s }
-  @keyframes pop { to { opacity: 1; transform: none; } }
-  .warn { color: #b3262f; font-weight: 600; }
+  /* ---------- Ticket ---------- */
+  .ticket { background: var(--paper); color: #111; font: 500 12.5px/1.6 var(--mono); text-transform: uppercase; padding: 26px 18px 22px;
+    -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 7px repeat-x;
+            mask: linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 7px repeat-x; }
+  .t-name { font: 900 30px/1 var(--display); font-stretch: 62%; letter-spacing: .03em; text-align: center; }
+  .t-sub { text-align: center; margin-top: 4px; }
+  .t-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .t-cut { border: 0; border-top: 1.5px dashed #111; margin: 9px 0; }
+  .t-course { display: flex; justify-content: space-between; font-weight: 600; margin-top: 9px; }
+  .t-course.short span:last-child { color: var(--red); }
+  .ln { display: flex; align-items: baseline; gap: 6px; padding-left: 10px; }
+  .ln i { flex: 1; min-width: 12px; border-bottom: 1.5px dotted #9aa09a; transform: translateY(-4px); }
+  .ln span:first-child { overflow-wrap: anywhere; }
+  .ln.new { animation: print .5s steps(8) both; }
+  .ln.gone span { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .ln.gone em { font-style: normal; color: var(--red); font-weight: 600; }
+  .need { padding-left: 10px; color: var(--red); }
+  .t-alert { color: var(--red); font-weight: 600; border: 1.5px solid var(--red); padding: 5px 8px; margin-top: 6px; }
+  .t-foot { text-align: center; color: #555; margin-top: 2px; }
+  @keyframes print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-  /* ---------- Sections ---------- */
-  section { padding: 76px 0; }
-  .kicker { font: 600 12px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--berry); margin: 0 0 10px; }
-  h2 { font: 700 clamp(30px, 3.6vw, 42px)/1.08 Fraunces, serif; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 0 0 34px; font-size: 17px; max-width: 58ch; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
-  .step { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 28px 26px 26px; transition: transform .2s ease, box-shadow .2s ease; }
-  .step:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(23,35,28,.08); }
-  .step .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: #f3ecdf; margin-bottom: 16px; }
-  .step::after { counter-increment: s; content: "0" counter(s); position: absolute; top: 22px; right: 24px; font: 700 15px Fraunces, serif; color: #cdbfa6; }
-  .step b { display: block; font: 700 21px/1.2 Fraunces, serif; margin: 0 0 8px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  /* ---------- Message thread ---------- */
+  .thread { background: #fff; border-radius: 18px; color: #111; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .thread-head { text-align: center; font-size: 12px; font-weight: 600; padding: 10px; background: #f6f6f6; border-bottom: 1px solid #e6e6e6; }
+  .thread-head small { display: block; font-weight: 400; color: #8a8a8e; }
+  .msgs { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .bubble { max-width: 84%; padding: 8px 12px; border-radius: 18px; font-size: 14px; line-height: 1.36; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .me { background: var(--blue); color: #fff; align-self: flex-end; border-bottom-right-radius: 5px; }
+  .bot { background: #e9e9eb; color: #111; align-self: flex-start; border-bottom-left-radius: 5px; }
+  .bubble.in { animation: rise .3s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .pass .thread { margin-top: 44px; box-shadow: 0 18px 30px -12px rgba(0,0,0,.5); }
+  .pass .msgs { min-height: 330px; justify-content: flex-end; }
 
-  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
-  .feat { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--paper); font-size: 14px; color: var(--muted); }
-  .feat b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+  /* ---------- Body ---------- */
+  section { padding: 84px 0 0; }
+  h2 { font-size: clamp(36px, 4.6vw, 58px); line-height: .95; text-transform: uppercase; }
+  .intro { max-width: 36em; margin: 16px 0 36px; color: var(--soft); font-size: 18px; }
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+  .case { padding: 20px 26px 6px 0; }
+  .case + .case { padding-left: 26px; border-left: 1px solid var(--rule); }
+  .case h3 { font: 800 21px/1.1 var(--display); font-stretch: 75%; text-transform: uppercase; margin: 0 0 14px; }
+  .case .msgs { padding: 0; }
+  .case .bubble { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .case p { font-size: 15px; color: var(--soft); margin: 14px 0 0; }
 
-  .proof { background: var(--pine); color: #e9f0ea; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; }
-  .proof h2 { color: #fff; }
-  .proof .sub { color: #b9c9be; margin-bottom: 18px; }
-  .badge { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 13px ui-monospace, SFMono-Regular, Menlo, monospace;
-    background: rgba(0,0,0,.28); color: #d9f2e3; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 14px; }
-  .badge i { font-style: normal; color: #7fd1a3; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 3px rgba(61,220,132,.25); }
-  .dot.off { background: #999; box-shadow: none; }
-  .stats { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .stat-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 22px; }
-  .stat { font: 700 54px/1 Fraunces, serif; color: #fff; }
-  .stat-label { color: #b9c9be; font-size: 14px; margin-top: 6px; }
-  .proof .meta { color: #9fb3a6; }
+  .steps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); counter-reset: n; }
+  .steps li { counter-increment: n; display: grid; grid-template-columns: 110px minmax(0, 300px) minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .steps li::before { content: counter(n); font: 900 64px/.8 var(--display); font-stretch: 62%; }
+  .steps b { font: 800 23px/1.1 var(--display); font-stretch: 75%; text-transform: uppercase; }
+  .steps p { margin: 0; color: var(--soft); max-width: 34em; }
+  .steps kbd { font: 600 14px var(--mono); background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 1px 6px; color: var(--ink); }
 
-  .grid2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; }
-  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
-  .imsg { background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(23,35,28,.08); }
-  .imsg-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #f7f7f8; border-bottom: 1px solid #eee; font-size: 14px; font-weight: 600; }
-  .imsg-head .avatar { width: 30px; height: 30px; font-size: 15px; margin: 0; }
-  .imsg-head span { margin-left: auto; font: 500 12px Inter; color: #8a8a8e; }
-  #thread { height: 380px; overflow: auto; padding: 14px; }
-  .empty { color: #8a8a8e; font-size: 14px; text-align: center; margin-top: 140px; }
-  form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #eee; }
-  input[type=text] { flex: 1; border: 1px solid #d9d9de; border-radius: 999px; padding: 11px 16px; font: inherit; font-size: 15px; background: #fff; outline: none; }
-  input[type=text]:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(10,132,255,.15); }
-  button { border: 0; background: var(--blue); color: #fff; font: 600 15px Inter, sans-serif; border-radius: 999px; padding: 0 20px; cursor: pointer; }
-  button.ghost { background: transparent; color: var(--pine-2); border: 1px solid var(--line); padding: 8px 14px; font-size: 13px; }
+  .bench { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 44px; align-items: start; }
+  .bench .thread { border: 1px solid var(--rule); }
+  #thread { height: 400px; overflow: auto; }
+  .hint { margin: auto; color: #8a8a8e; font-size: 14px; text-align: center; }
+  form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e6e6e6; }
+  input[type=text] { flex: 1; min-width: 0; border: 1px solid #d1d1d6; border-radius: 999px; padding: 10px 16px; font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  input[type=text]:focus { outline: none; border-color: var(--blue); }
+  button { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; border: 0; background: var(--blue); color: #fff; border-radius: 999px; padding: 0 18px; cursor: pointer; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .chips button { background: var(--paper); color: var(--ink); border: 1px solid var(--line); font-weight: 500; font-size: 13px; padding: 8px 13px; transition: border-color .15s, background .15s; }
-  .chips button:hover { border-color: var(--pine-3); background: #f1f6f2; }
-  .meta { font: 12px ui-monospace, Menlo, monospace; color: var(--muted); margin: 2px 0 10px; }
-  .alert { background: #fff4e5; border: 1px solid #f1d3a6; border-radius: 12px; padding: 8px 10px; font-size: 13px; margin: 6px 0; white-space: pre-wrap; }
-  #turns { max-height: 400px; overflow: auto; }
-  .turn { border-bottom: 1px dashed var(--line); padding: 12px 0; font-size: 14px; }
-  .turn:last-child { border: 0; }
-  .turn .t { font: 12px ui-monospace, Menlo, monospace; color: var(--muted); }
-  .turn .in { font-weight: 600; margin: 4px 0; }
-  .turn .out { color: var(--muted); white-space: pre-wrap; }
-  video { width: 100%; border-radius: 22px; background: #000; }
-  footer { padding: 34px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-  footer a { color: var(--pine-2); }
-  code { background: #f1eadc; padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+  .chips button, .plain { background: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 3px; font: 500 12.5px var(--mono); text-transform: uppercase; letter-spacing: .03em; padding: 7px 10px; }
+  .chips button:hover, .plain:hover { background: var(--ink); color: var(--page); }
+  .meta { font: 400 12px/1.5 var(--mono); color: #7b837c; align-self: flex-start; }
+  .alert { align-self: stretch; border: 1.5px solid var(--red); color: var(--red); font: 500 12.5px/1.5 var(--mono); padding: 6px 9px; white-space: pre-wrap; }
+  .bench .hang { transform: rotate(1deg); filter: drop-shadow(0 14px 12px rgba(20,23,26,.22)); margin-top: 0; }
+  .bench-rail { height: 12px; background: #1b1e20; border-radius: 2px; position: relative; z-index: 2; }
+  .cap { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--soft); margin: 18px 0 0; }
 
-  @media (max-width: 900px) {
-    .hero, .grid2, .steps, .proof { grid-template-columns: 1fr; }
-    .features { grid-template-columns: 1fr 1fr; }
-    .phone { margin: 0 auto; transform: none; }
-    .hero { padding: 44px 0 64px; gap: 44px; }
-    .qr-card { display: none; }
+  /* Live log */
+  .log { border-top: 2px solid var(--ink); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 44px; padding-top: 22px; }
+  .readout { font: 500 13px/1.7 var(--mono); text-transform: uppercase; margin: 0; }
+  .readout dt { color: var(--soft); margin-top: 12px; }
+  .readout dt:first-child { margin-top: 0; }
+  .readout dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+  .readout dd.big { font: 900 72px/.9 var(--display); font-stretch: 62%; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #2fb463; margin-right: 6px; }
+  .dot.off { background: #a3a9a4; }
+  .log-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--soft); }
+  .turn { font: 400 13px/1.55 var(--mono); padding: 14px 0; border-bottom: 1px dashed #aab0a8; }
+  .turn .t { color: #7b837c; font-size: 12px; overflow-wrap: anywhere; }
+  .turn .in { font-weight: 600; margin: 3px 0; overflow-wrap: anywhere; }
+  .turn .out { color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+  video { width: 100%; background: #000; display: block; }
+  footer { margin-top: 90px; padding: 26px 0 50px; border-top: 2px solid var(--ink); font: 400 12.5px/1.8 var(--mono); color: var(--soft); }
+  code { font: 500 .88em var(--mono); }
+
+  @media (max-width: 940px) {
+    .hero, .bench, .log { grid-template-columns: 1fr; }
+    .cases { grid-template-columns: 1fr; }
+    .case, .case + .case { padding: 20px 0 22px; border-left: 0; border-bottom: 1px solid var(--rule); }
+    .steps li { grid-template-columns: 56px 1fr; }
+    .steps li::before { font-size: 46px; grid-row: span 2; }
+    .also { margin-bottom: 34px; }
+    .scan { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .snow, .live-dot { animation: none; }
-    .chat .bubble { animation: none; opacity: 1; transform: none; }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .top nav a:not(:last-child) { display: none; }
+    .scene { grid-template-columns: 1fr; }
+    .pass .thread { margin-top: 26px; order: -1; }
+    .rail { display: none; }
+    .scene { padding-left: 0; }
+    .pass .msgs { min-height: 0; }
+    .hero { padding-top: 40px; }
+    section { padding-top: 60px; }
   }
+  @media (prefers-reduced-motion: reduce) { .ln.new, .bubble.in { animation: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<div class="hero-band">
-  <div class="snow" aria-hidden="true"></div>
+<div class="cover">
   <div class="wrap">
-    <header>
-      <div class="logo"><span class="mark">🍽️</span> Dishpatch</div>
-      <div class="pill"><span class="live-dot"></span> Live in iMessage · no app</div>
-    </header>
-
+    <div class="top">
+      <a class="mark" href="/">Dishpatch</a>
+      <nav><a href="#how">How it works</a><a href="#try">Try it</a><a href="https://github.com/ArkaKhorchidian/dishpatch">Source</a></nav>
+    </div>
     <div class="hero">
       <div>
-        <div class="eyebrow">Holiday dinner, coordinated over text</div>
-        <h1>Everyone brings something. <em>Nobody brings the 4th pie.</em></h1>
-        <p class="lede">The host texts once. Guests text what they're bringing, in their own words. Dishpatch balances the menu, catches duplicates, and flags allergies before anyone cooks.</p>
-        <div class="cta-row">
-          <a class="start" href="{{START_HREF}}">💬 Text START <small>opens Messages</small></a>
-          <div class="qr-card">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code: text START to Dishpatch" class="qr"><g><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#14301f" d="M2 2.5h7m2 0h1m1 0h2m4 0h1m1 0h1m2 0h3m1 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m1 0h4m3 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h5m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h3m3 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h2m1 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m4 0h1m2 0h1m1 0h3m2 0h1m-21 1h4m1 0h1m2 0h1m3 0h1m1 0h1m3 0h2m2 0h2m3 0h1m-31 1h1m1 0h2m3 0h2m3 0h4m3 0h1m1 0h1m6 0h2m-31 1h3m1 0h1m1 0h1m3 0h1m1 0h2m3 0h3m1 0h4m4 0h2m-31 1h1m2 0h2m3 0h6m2 0h2m1 0h3m1 0h6m2 0h1m-31 1h3m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h2m4 0h1m-22 1h2m2 0h1m2 0h1m2 0h5m5 0h1m-30 1h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m3 0h5m1 0h1m1 0h5m-30 1h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h5m2 0h1m2 0h2m-29 1h2m3 0h5m1 0h1m1 0h3m5 0h1m4 0h1m1 0h3m-30 1h1m7 0h1m1 0h1m2 0h1m1 0h5m1 0h3m2 0h1m2 0h1m1 0h1m-33 1h1m1 0h2m1 0h2m2 0h1m3 0h2m1 0h1m2 0h2m1 0h5m3 0h2m-28 1h2m7 0h2m3 0h1m2 0h2m3 0h1m4 0h1m-32 1h1m3 0h1m1 0h2m1 0h4m1 0h2m1 0h3m1 0h1m1 0h1m3 0h2m2 0h2m-33 1h2m2 0h2m4 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h2m-29 1h4m1 0h1m1 0h1m1 0h1m2 0h1m4 0h2m1 0h2m1 0h5m-29 1h3m2 0h2m1 0h2m1 0h1m2 0h1m4 0h3m2 0h2m1 0h1m1 0h2m-33 1h3m2 0h5m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h6m-22 1h4m2 0h2m2 0h1m2 0h1m1 0h2m3 0h1m1 0h1m-31 1h7m1 0h2m1 0h4m3 0h3m3 0h1m1 0h1m1 0h3m-31 1h1m5 0h1m1 0h1m2 0h2m6 0h2m1 0h3m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h1m3 0h1m2 0h1m1 0h5m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h4m3 0h8m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m-30 1h1m5 0h1m2 0h4m1 0h1m3 0h1m1 0h3m1 0h1m3 0h2m-30 1h7m2 0h1m2 0h6m1 0h3m2 0h2m1 0h2m1 0h1m1 0h1"/></g></svg>
-            <div><b>On a laptop?</b><span>Scan with your iPhone<br>camera to text START</span></div>
-          </div>
+        <h1>Nobody brings the <s>fourth</s> pie.</h1>
+        <p class="lede">Dishpatch runs the holiday potluck from a text thread. The host texts once. Guests reply with what they're bringing, however they'd normally say it. It keeps the menu balanced and tells the host when a dish meets an allergy.</p>
+        <div class="go">
+          <a class="btn" href="{{START_HREF}}"><b>Text START</b><span>to {{NUMBER}}</span></a>
+          <div class="scan"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code: text START to Dishpatch" class="qr"><g><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M2 2.5h7m2 0h1m1 0h2m4 0h1m1 0h1m2 0h3m1 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m1 0h4m3 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h5m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h3m3 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h2m1 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m4 0h1m2 0h1m1 0h3m2 0h1m-21 1h4m1 0h1m2 0h1m3 0h1m1 0h1m3 0h2m2 0h2m3 0h1m-31 1h1m1 0h2m3 0h2m3 0h4m3 0h1m1 0h1m6 0h2m-31 1h3m1 0h1m1 0h1m3 0h1m1 0h2m3 0h3m1 0h4m4 0h2m-31 1h1m2 0h2m3 0h6m2 0h2m1 0h3m1 0h6m2 0h1m-31 1h3m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h2m4 0h1m-22 1h2m2 0h1m2 0h1m2 0h5m5 0h1m-30 1h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m3 0h5m1 0h1m1 0h5m-30 1h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h5m2 0h1m2 0h2m-29 1h2m3 0h5m1 0h1m1 0h3m5 0h1m4 0h1m1 0h3m-30 1h1m7 0h1m1 0h1m2 0h1m1 0h5m1 0h3m2 0h1m2 0h1m1 0h1m-33 1h1m1 0h2m1 0h2m2 0h1m3 0h2m1 0h1m2 0h2m1 0h5m3 0h2m-28 1h2m7 0h2m3 0h1m2 0h2m3 0h1m4 0h1m-32 1h1m3 0h1m1 0h2m1 0h4m1 0h2m1 0h3m1 0h1m1 0h1m3 0h2m2 0h2m-33 1h2m2 0h2m4 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h2m-29 1h4m1 0h1m1 0h1m1 0h1m2 0h1m4 0h2m1 0h2m1 0h5m-29 1h3m2 0h2m1 0h2m1 0h1m2 0h1m4 0h3m2 0h2m1 0h1m1 0h2m-33 1h3m2 0h5m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h6m-22 1h4m2 0h2m2 0h1m2 0h1m1 0h2m3 0h1m1 0h1m-31 1h7m1 0h2m1 0h4m3 0h3m3 0h1m1 0h1m1 0h3m-31 1h1m5 0h1m1 0h1m2 0h2m6 0h2m1 0h3m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h1m3 0h1m2 0h1m1 0h5m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h4m3 0h8m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m-30 1h1m5 0h1m2 0h4m1 0h1m3 0h1m1 0h3m1 0h1m3 0h2m-30 1h7m2 0h1m2 0h6m1 0h3m2 0h2m1 0h2m1 0h1m1 0h1"/></g></svg><div>On a laptop?<br>Scan with your<br>phone camera.</div></div>
         </div>
-        <div class="number">or text <b>START</b> to <b>{{NUMBER}}</b></div>
-        <div class="alt">Hosting this year? <a href="{{HOST_HREF}}">Text HOST →</a> &nbsp;·&nbsp; Just curious? <a href="{{TRY_HREF}}">Try a sample dinner →</a></div>
+        <p class="also">No app. No signup. Works in iMessage.<br>Hosting? <a href="{{HOST_HREF}}">Text HOST</a> · Curious? <a href="{{TRY_HREF}}">Join a sample dinner</a></p>
       </div>
-      <div class="phone-wrap">
-        <div class="phone" aria-label="Example conversation">
-          <div class="notch"></div>
-          <div class="chat-head"><div class="avatar">🍽️</div><b>Dishpatch</b></div>
-          <div class="chat">
-            <div class="bubble me">DINNER HOLLY42</div>
-            <div class="bubble bot">You're in for Ana's dinner, Dec 24 🎄
-What are you bringing?</div>
-            <div class="bubble me">prob grandma's pecan pie lol. im Maya</div>
-            <div class="bubble bot">Got it, Maya: 🥧 Pecan Pie
-That's the 3rd dessert for 12 people, and there's no main yet. Could you bring a main instead?
-<span class="warn">⚠️ Sam has a nut allergy, so please label the pie.</span></div>
-            <div class="bubble me">ok i'll do a roast chicken instead</div>
-            <div class="bubble bot">Got it, Maya: 🍗 Roast Chicken
-Still needed: 2 sides, 1 salad ✅</div>
-          </div>
+      <div class="pass" aria-label="Example: a guest's texts changing the dinner's ticket">
+        <div class="rail"></div>
+        <div class="scene">
+          <div class="hang"><div class="ticket" id="heroTicket"></div></div>
+          <div class="thread"><div class="thread-head">Dishpatch<small>iMessage</small></div><div class="msgs" id="heroMsgs"></div></div>
         </div>
       </div>
     </div>
@@ -206,85 +203,107 @@ Still needed: 2 sides, 1 salad ✅</div>
 
 <div class="wrap">
   <section>
-    <p class="kicker">How it works</p>
-    <h2>Three texts to a balanced table</h2>
-    <p class="sub">Nobody installs anything. Nobody fills in a spreadsheet. It works in the group chat you already have.</p>
-    <div class="steps">
-      <div class="step"><div class="ico">🎄</div><b>Host texts HOST</b><p>Say when and how many. You get a code and one line to paste in the family chat.</p></div>
-      <div class="step"><div class="ico">💬</div><b>Guests text what they're bringing</b><p>In their own words, with any allergies. An open model on Nebius turns "grandma's stuffing + wine lol" into a real menu.</p></div>
-      <div class="step"><div class="ico">✅</div><b>Dishpatch balances the table</b><p>It steers people off duplicates toward what's missing, and texts the host the moment an allergy clashes with a dish.</p></div>
-    </div>
-    <div class="features">
-      <div class="feat"><b>🥧 Duplicate radar</b>"Aunt Rosa's already bringing pumpkin pie."</div>
-      <div class="feat"><b>🧭 Gap steering</b>Asks for a main when there are 3 desserts.</div>
-      <div class="feat"><b>⚠️ Allergy alerts</b>Warns the cook and texts the host.</div>
-      <div class="feat"><b>🔒 Private by default</b>Numbers are hashed and never shown.</div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="proof">
-      <div>
-        <p class="kicker" style="color:var(--gold)">Live, not a mockup</p>
-        <h2>Running on an open model right now</h2>
-        <p class="sub">Every guest message is read by an open-weight model on Nebius Token Factory. These numbers come from the most recent real call.</p>
-        <div class="badge" id="badge"><span class="dot off"></span> waiting for the first call…</div>
-        <p class="meta" id="badgeMeta"></p>
+    <h2>What it says back</h2>
+    <p class="intro">These are real replies. Guests write the way they text; an open model on Nebius reads it, and a plain rules engine decides what the table needs.</p>
+    <div class="cases">
+      <div class="case">
+        <h3>Two of the same</h3>
+        <div class="msgs"><div class="bubble me">pumpkin pie and wine</div><div class="bubble bot">Got it: 🥧 Pumpkin Pie, 🍷 Wine
+Heads up: Aunt Rosa is already bringing pumpkin pie.
+Heads up: Priya is already bringing wine.</div></div>
+        <p>It names who already has it, so nobody has to scroll the group chat.</p>
       </div>
-      <div class="stats">
-        <div class="stat-card"><div class="stat" id="senders">–</div><div class="stat-label">real people have texted Dishpatch</div><p class="meta" id="msgs" style="margin:6px 0 0"></p></div>
+      <div class="case">
+        <h3>A gap on the table</h3>
+        <div class="msgs"><div class="bubble bot">And there's no main yet. Could you bring a main instead? Just text what you'd make.</div><div class="bubble me">ok roast chicken</div><div class="bubble bot">Got it: 🍗 Roast Chicken
+Still needed: 1 main, 2 sides, 1 drink and a few extras</div></div>
+        <p>It asks for what's missing and swaps the dish when the guest agrees.</p>
+      </div>
+      <div class="case">
+        <h3>An allergy</h3>
+        <div class="msgs"><div class="bubble me">I'm Lee, nut allergy, bringing a green salad</div><div class="bubble bot">Got it, Lee: 🥗 Green Salad
+Noted: nut allergy 👍
+Heads up: Dev is bringing pecan pie, which has nuts. I've flagged it to the host.</div></div>
+        <p>The guest hears about it, the cook is asked to label the dish, and the host gets a text.</p>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <p class="kicker">Try it here</p>
-    <h2>Talk to the same brain that answers iMessage</h2>
-    <p class="sub">No texts are sent. Tap <code>START</code>, then say what you'd bring.</p>
-    <div class="grid2">
+  <section id="how">
+    <h2>How a dinner gets sorted</h2>
+    <p class="intro">Three texts, start to finish.</p>
+    <ol class="steps">
+      <li><b>The host texts once</b><p><kbd>HOST Dec 24, 12 people</kbd> sets up the dinner. Dishpatch replies with a code and one line to paste into the family chat.</p></li>
+      <li><b>Guests say what they're bringing</b><p>"prob grandma's stuffing lol + wine, vegetarian" is enough. Dish, course, diet and name are picked out of the message.</p></li>
+      <li><b>The menu balances itself</b><p>Each dinner gets targets from its headcount: 12 people means 2 mains, 3 sides, 2 desserts. Guests are pointed at whatever is short. <kbd>STATUS</kbd> shows the host the full ticket.</p></li>
+    </ol>
+  </section>
+
+  <section id="try">
+    <h2>Try it without texting</h2>
+    <p class="intro">This box talks to the same code that answers iMessage. Nothing is sent to a phone. The ticket on the right is the dinner as the host sees it, and it reprints after every message.</p>
+    <div class="bench">
       <div>
-        <div class="imsg">
-          <div class="imsg-head"><div class="avatar">🍽️</div>Dishpatch<span>web tester</span></div>
-          <div id="thread"><p class="empty" id="empty">Tap a suggestion below to start ↓</p></div>
+        <div class="thread">
+          <div class="thread-head">Dishpatch<small>web tester</small></div>
+          <div class="msgs" id="thread"><p class="hint" id="empty">Say what you'd bring to a 12-person dinner,<br>or tap one of the lines below.</p></div>
           <form id="brain">
-            <input type="text" id="msg" placeholder="pecan pie and wine, I'm vegetarian" autocomplete="off" maxlength="800">
+            <input type="text" id="msg" placeholder="pecan pie and wine, I'm vegetarian" autocomplete="off" maxlength="800" aria-label="Message to Dishpatch">
             <button type="submit">Send</button>
           </form>
         </div>
         <div class="chips">
-          <button type="button" data-t="START">START</button>
-          <button type="button" data-t="pecan pie and some wine. I'm Maya, vegetarian">pecan pie + wine</button>
-          <button type="button" data-t="actually I'll do a roast chicken instead">switch to a main</button>
+          <button type="button" data-t="pecan pie and some wine. I'm Maya, vegetarian">pecan pie + wine, I'm Maya</button>
+          <button type="button" data-t="actually I'll do a roast chicken instead">roast chicken instead</button>
           <button type="button" data-t="STATUS">STATUS</button>
+          <button type="button" data-t="UNDO">UNDO</button>
           <button type="button" data-t="HOST Dec 24, 12 people">HOST Dec 24, 12 people</button>
         </div>
       </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-          <h3 style="font:700 22px Fraunces,serif;margin:0">Live conversation mirror</h3>
-          <button class="ghost" id="refresh" type="button">Refresh</button>
-        </div>
-        <p class="meta">Last 5 turns from <code>/api/turns</code>. Senders hashed, phone numbers and emails redacted.</p>
+      <div>
+        <div class="bench-rail"></div>
+        <div class="hang"><div class="ticket" id="liveTicket"></div></div>
+        <p class="cap" id="ticketCap">Sample dinner, before your first message</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Off the line, right now</h2>
+    <p class="intro">Live numbers from this server. Senders are hashed; phone numbers and emails are removed before anything is logged.</p>
+    <div class="log">
+      <dl class="readout">
+        <dt>Model reading the texts</dt>
+        <dd id="badge"><span class="dot off"></span>waiting for the first call</dd>
+        <dd id="badgeMeta" style="font-size:12px;color:var(--soft)"></dd>
+        <dt>People who have texted</dt>
+        <dd class="big" id="senders">–</dd>
+        <dd id="msgs" style="font-size:12px;color:var(--soft)"></dd>
+      </dl>
+      <div>
+        <div class="log-head"><span>Last 5 messages handled</span><button class="plain" id="refresh" type="button">Refresh</button></div>
         <div id="turns"><p class="meta">Loading…</p></div>
       </div>
     </div>
   </section>
 
-  <section id="videoSection" hidden style="padding-top:0">
-    <p class="kicker">Demo</p>
+  <section id="videoSection" hidden>
     <h2>60 seconds on a real iPhone</h2>
-    <p class="sub">A live thread from START to a balanced menu.</p>
+    <p class="intro">One thread, from START to a balanced menu.</p>
     <video id="video" controls playsinline preload="metadata"></video>
   </section>
 
   <footer>
-    Dishpatch for Merry Shipmas 2026 · built on Linq (iMessage), Nebius Token Factory (open models) and Shelled AI.<br>
-    Text STOP anytime to stop messages. Phone numbers stay on the server and are never shown here. ·
-    <a href="/api/health">/api/health</a> · <a href="/api/turns">/api/turns</a>
+    Dishpatch · Merry Shipmas 2026 · iMessage by Linq, open models on Nebius Token Factory, built with Shelled AI.<br>
+    Text STOP anytime to stop messages. Phone numbers stay on the server and are never shown here.<br>
+    <a href="/api/health">/api/health</a> · <a href="/api/turns">/api/turns</a> · <a href="https://github.com/ArkaKhorchidian/dishpatch">github.com/ArkaKhorchidian/dishpatch</a>
   </footer>
 </div>
+
 <script>
   const $ = (s) => document.querySelector(s);
+  const esc = (s) => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const session = (() => {
     try { let s = localStorage.getItem('dp_session'); if (!s) { s = crypto.randomUUID(); localStorage.setItem('dp_session', s); } return s; }
     catch { return 'anon-' + Math.random().toString(36).slice(2); }
@@ -292,29 +311,113 @@ Still needed: 2 sides, 1 salad ✅</div>
   const videoUrl = "{{VIDEO_URL}}";
   if (videoUrl) { $('#video').src = videoUrl; $('#videoSection').hidden = false; }
 
-  function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-  function bubble(text, who) {
-    const el = document.createElement('div');
-    const e0 = document.getElementById('empty'); if (e0) e0.remove();
-    el.className = 'bubble ' + who; el.textContent = text;
-    $('#thread').appendChild(el); $('#thread').scrollTop = 1e9;
-  }
-  function badgeHtml(b) {
-    if (!b || !b.model) return '<span class="dot off"></span> rules only (no model call needed)';
-    return `<span class="dot"></span> <i>model</i> ${esc(b.model)} · <i>latency</i> ${b.latency_ms} ms · <i>speed</i> ${b.tokens_per_sec ?? '–'} tok/s`;
+  // ----- The ticket: one renderer for the cover example and the live tester -----
+  const COURSE = { main: 'Mains', side: 'Sides', salad: 'Salad', appetizer: 'Appetizers', bread: 'Bread', dessert: 'Desserts', drink: 'Drinks', other: 'Other' };
+  function ticketHtml(b, prev) {
+    const seen = new Set((prev?.rows || []).flatMap((r) => r.items.map((i) => r.category + '|' + i.name + '|' + i.by)));
+    const rows = b.rows.map((r) => {
+      const short = r.need > r.have;
+      const items = r.items.map((i) => {
+        const fresh = prev && !seen.has(r.category + '|' + i.name + '|' + i.by);
+        return `<div class="ln${fresh ? ' new' : ''}${i.gone ? ' gone' : ''}"><span>${esc(i.name)}</span><i></i>${i.gone ? '<em>dupe</em>' : `<span>${esc(i.by || '')}</span>`}</div>`;
+      }).join('');
+      const need = short ? `<div class="need">need ${r.need - r.have} more</div>` : '';
+      return `<div class="t-course${short ? ' short' : ''}"><span>${COURSE[r.category]}</span><span>${r.need ? r.have + '/' + r.need : r.have}</span></div>${items}${need}`;
+    }).join('');
+    const alerts = (b.alerts || []).map((a) => `<div class="t-alert">Allergy: ${esc(a)}</div>`).join('');
+    return `<div class="t-name">Dishpatch</div><div class="t-sub">${esc(b.title)}</div>
+      <div class="t-meta"><span>${esc(b.date)}</span><span>Covers ${esc(String(b.headcount))}</span></div>
+      <hr class="t-cut">${rows}${alerts ? '<hr class="t-cut">' + alerts : ''}<hr class="t-cut"><div class="t-foot">Text STATUS for this ticket</div>`;
   }
 
+  // The sample dinner every first-time texter joins (same four guests the server seeds).
+  const row = (category, have, need, items = []) => ({ category, have, need, items });
+  const nutAlert = 'Pecan Pie (Dev) has nuts. Sam: nut allergy';
+  const base = (extra = {}) => ({
+    title: 'Sample dinner', date: 'Dec 24', headcount: 12, alerts: [nutAlert],
+    rows: [
+      row('main', 0, 2, extra.main || []),
+      row('side', 1, 3, [{ name: 'Green Bean Casserole', by: 'Sam' }]),
+      row('salad', 0, 1), row('appetizer', 0, 1), row('bread', 0, 1),
+      row('dessert', 2, 2, [{ name: 'Pumpkin Pie', by: 'Aunt Rosa' }, { name: 'Pecan Pie', by: 'Dev' }, ...(extra.dessert || [])]),
+      row('drink', 1, 2, [{ name: 'Wine', by: 'Priya' }]),
+    ],
+  });
+  const s0 = base();
+  const s1 = base({ dessert: [{ name: 'Pecan Pie', by: 'Maya', gone: true }] });
+  const s2 = base({ main: [{ name: 'Roast Chicken', by: 'Maya' }] }); s2.rows[0].have = 1;
+
+  // Cover example: three beats, then hold.
+  const beats = [
+    { who: 'me', text: "prob pecan pie lol. im Maya" },
+    { who: 'bot', text: "Got it, Maya: 🥧 Pecan Pie\nHeads up: Dev is already bringing pecan pie.\nAnd there's no main yet. Could you bring a main instead?", ticket: s1 },
+    { who: 'me', text: "ok roast chicken instead" },
+    { who: 'bot', text: "Got it, Maya: 🍗 Roast Chicken\nStill needed: 1 main, 2 sides, 1 drink and a few extras", ticket: s2 },
+  ];
+  function heroBubble(b, animate) {
+    const el = document.createElement('div');
+    el.className = `bubble ${b.who}${animate ? ' in' : ''}`; el.textContent = b.text;
+    $('#heroMsgs').appendChild(el);
+  }
+  function playHero() {
+    if (still) { beats.forEach((b) => heroBubble(b, false)); $('#heroTicket').innerHTML = ticketHtml(s2); return; }
+    let i = 0, shown = s0;
+    $('#heroMsgs').innerHTML = ''; $('#heroTicket').innerHTML = ticketHtml(s0);
+    (function next() {
+      if (i >= beats.length) { setTimeout(playHero, 9000); return; }
+      const b = beats[i++];
+      heroBubble(b, true);
+      if (b.ticket) { $('#heroTicket').innerHTML = ticketHtml(b.ticket, shown); shown = b.ticket; }
+      setTimeout(next, b.who === 'me' ? 1300 : 2600);
+    })();
+  }
+  setTimeout(playHero, still ? 0 : 700);
+  $('#heroTicket').innerHTML = ticketHtml(still ? s2 : s0);
+
+  // ----- Live tester -----
+  let liveBoard = s0;
+  $('#liveTicket').innerHTML = ticketHtml(s0);
+  function add(el) { const t = $('#thread'); const e0 = $('#empty'); if (e0) e0.remove(); t.appendChild(el); t.scrollTop = 1e9; return el; }
+  function bubble(text, who) { const el = document.createElement('div'); el.className = 'bubble ' + who; el.textContent = text; return add(el); }
+  function modelLine(b) {
+    if (!b || !b.model) return 'answered by rules, no model call needed';
+    return `${esc(b.model)} · ${b.latency_ms} ms · ${b.tokens_per_sec ?? '–'} tok/s`;
+  }
+  async function sendBrain(text) {
+    bubble(text, 'me');
+    const typing = bubble('…', 'bot');
+    try {
+      const r = await fetch('/api/brain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, session }) });
+      const j = await r.json();
+      typing.remove();
+      if (!r.ok) { bubble(j.error || 'Something went wrong. Try again.', 'bot'); return; }
+      j.replies.forEach((t) => bubble(t, 'bot'));
+      (j.host_alerts || []).forEach((a) => { const el = document.createElement('div'); el.className = 'alert'; el.textContent = 'Text sent to the host:\n' + a; add(el); });
+      const m = document.createElement('div'); m.className = 'meta'; m.innerHTML = modelLine(j.badge) + ` · ${j.ms} ms total`; add(m);
+      if (j.board) {
+        $('#liveTicket').innerHTML = ticketHtml(j.board, liveBoard); liveBoard = j.board;
+        $('#ticketCap').textContent = 'Your dinner, as of your last message';
+      }
+      health(); turns(); stats();
+    } catch { typing.remove(); bubble('Network error. Try again.', 'bot'); }
+  }
+  $('#brain').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#msg').value.trim(); if (v) { $('#msg').value = ''; sendBrain(v); } });
+  document.querySelectorAll('.chips button').forEach((b) => b.addEventListener('click', () => sendBrain(b.dataset.t)));
+
+  // ----- Live readouts -----
   async function health() {
     try {
       const h = await (await fetch('/api/health')).json();
       const l = h.nebius.last;
       if (l && l.ok) {
-        $('#badge').innerHTML = badgeHtml(l);
-        $('#badgeMeta').textContent = `last call ${new Date(l.at).toLocaleTimeString()} · ${h.nebius.calls} calls since boot`;
+        $('#badge').innerHTML = `<span class="dot"></span>${esc(l.model)}`;
+        $('#badgeMeta').textContent = `${l.latency_ms} ms · ${l.tokens_per_sec ?? '–'} tok/s · last call ${new Date(l.at).toLocaleTimeString()} · ${h.nebius.calls} since boot`;
       } else if (h.nebius.configured) {
-        $('#badge').innerHTML = `<span class="dot off"></span> ${esc(h.nebius.model || '')} · waiting for a live call`;
+        $('#badge').innerHTML = `<span class="dot off"></span>${esc(h.nebius.model || '')}`;
+        $('#badgeMeta').textContent = 'waiting for a live call';
       } else {
-        $('#badge').innerHTML = '<span class="dot off"></span> Nebius not configured (keyword fallback active)';
+        $('#badge').innerHTML = '<span class="dot off"></span>Nebius not configured';
+        $('#badgeMeta').textContent = 'keyword fallback is answering';
       }
     } catch {}
   }
@@ -322,7 +425,7 @@ Still needed: 2 sides, 1 salad ✅</div>
     try {
       const s = await (await fetch('/api/stats')).json();
       $('#senders').textContent = s.unique_senders;
-      $('#msgs').textContent = `${s.messages} messages handled`;
+      $('#msgs').textContent = `${s.messages} messages handled over iMessage`;
     } catch {}
   }
   async function turns() {
@@ -331,32 +434,11 @@ Still needed: 2 sides, 1 salad ✅</div>
       $('#turns').innerHTML = t.turns.length ? t.turns.map((x) => `
         <div class="turn">
           <div class="t">${new Date(x.at).toLocaleTimeString()} · ${esc(x.channel)} · ${esc(x.from)} · ${x.ms} ms${x.model ? ' · ' + esc(x.model) : ''}</div>
-          <div class="in">→ ${esc(x.in)}</div>
-          <div class="out">← ${esc(x.out.join('\n\n'))}</div>
-        </div>`).join('') : '<p class="meta">No turns yet. Be the first to text START.</p>';
+          <div class="in">&gt; ${esc(x.in)}</div>
+          <div class="out">${esc(x.out.join('\n\n'))}</div>
+        </div>`).join('') : '<p class="meta">Nothing yet. Be the first to text START.</p>';
     } catch {}
   }
-
-  async function sendBrain(text) {
-    bubble(text, 'me');
-    const typing = document.createElement('div'); typing.className = 'bubble bot'; typing.textContent = '…';
-    $('#thread').appendChild(typing);
-    try {
-      const r = await fetch('/api/brain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, session }) });
-      const j = await r.json();
-      typing.remove();
-      if (!r.ok) { bubble(j.error || 'Something went wrong', 'bot'); return; }
-      j.replies.forEach((t) => bubble(t, 'bot'));
-      (j.host_alerts || []).forEach((a) => { const el = document.createElement('div'); el.className = 'alert'; el.textContent = 'Text to host: ' + a; $('#thread').appendChild(el); });
-      const m = document.createElement('div'); m.className = 'meta';
-      m.innerHTML = badgeHtml(j.badge).replace(/<[^>]*dot[^>]*><\/span>/, '') + ` · total ${j.ms} ms`;
-      $('#thread').appendChild(m); $('#thread').scrollTop = 1e9;
-      health(); turns(); stats();
-    } catch { typing.remove(); bubble('Network error, try again.', 'bot'); }
-  }
-
-  $('#brain').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#msg').value.trim(); if (v) { $('#msg').value = ''; sendBrain(v); } });
-  document.querySelectorAll('.chips button').forEach((b) => b.addEventListener('click', () => sendBrain(b.dataset.t)));
   $('#refresh').addEventListener('click', turns);
   health(); stats(); turns();
   setInterval(() => { health(); stats(); turns(); }, 15000);

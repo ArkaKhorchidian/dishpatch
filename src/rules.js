@@ -230,3 +230,18 @@ export function boardText(event, { forHost = false } = {}) {
   }
   return lines.join('\n');
 }
+
+/** Structured menu for the web page's live ticket. Names only for the host or the sample dinner. */
+export function boardData(event, { names = false } = {}) {
+  const c = counts(event);
+  const t = targets(event.headcount);
+  const dishes = allDishes(event);
+  const rows = CATEGORIES.filter((k) => t[k] || dishes.some((d) => d.category === k)).map((k) => ({
+    category: k, have: c[k], need: t[k],
+    items: dishes.filter((d) => d.category === k).map((d) => ({ name: d.name, by: names ? d.by : null })),
+  }));
+  const alerts = names
+    ? allergyConflicts(event).map((x) => `${x.dish} (${x.by}) has ${ALLERGEN_WORD[x.allergen]}. ${x.guest}: ${RESTRICTION_LABEL[x.restriction]}`)
+    : [];
+  return { title: event.title, date: event.date, headcount: event.headcount, rows, alerts: [...new Set(alerts)] };
+}

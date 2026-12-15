@@ -53,6 +53,7 @@ test('http: health, brain, turns, webhook end to end', async () => {
 
     const brain = await (await fetch(base + '/api/brain', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'pumpkin pie', session: 's1' }) })).json();
     assert.match(brain.replies[0], /Pumpkin pie/i);
+    assert.ok(brain.board.rows.some((r) => r.category === 'dessert' && r.items.length));
     assert.equal(brain.badge.model, 'test/model');
     assert.equal(brain.badge.latency_ms, 321);
 

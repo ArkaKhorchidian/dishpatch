@@ -17,6 +17,7 @@ import { parseMessage, telemetry, hasNebius, checkModel } from './nebius.js';
 import { verifyWebhook, parseInbound, sendText, startTyping } from './linq.js';
 import { senderId, logTurn, reportUser, countUnique, redact } from './telemetry.js';
 import { defaultStore } from './store.js';
+import { boardData } from './rules.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(__dirname, '..', 'public');
@@ -182,7 +183,13 @@ export function createApp({ store = defaultStore(), parse = parseMessage, linq =
         const result = await handle({ senderId: id, chatId: null, text }, { store, parse, number, publicUrl });
         const ms = Date.now() - t0;
         await logTurn(store, { from: id, in: text, out: result.replies, ms, meta: result.meta, channel: 'web-tester' });
-        return send(res, 200, { replies: result.replies, host_alerts: result.notify.map((n) => redact(n.text)), ms, badge: badge(result.meta) });
+        let board = null;
+        try {
+          const who = await store.get(`p:${id}`);
+          const ev = who?.eventCode && (await store.get(`e:${who.eventCode}`));
+          if (ev) board = boardData(ev, { names: Boolean(ev.demo) || ev.hostId === id });
+        } catch { /* the ticket is a nicety; replies still go out */ }
+        return send(res, 200, { replies: result.replies, host_alerts: result.notify.map((n) => redact(n.text)), ms, badge: badge(result.meta), board });
       }
       if (req.method === 'POST' && p === '/webhooks/linq') {
         const raw = await readBody(req);

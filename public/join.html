@@ -6,26 +6,41 @@
 <title>Join {{TITLE}} · Dishpatch</title>
 <meta property="og:title" content="You're invited: {{TITLE}}">
 <meta property="og:description" content="Tap to tell the host what you're bringing. One text, no app.">
+<meta name="theme-color" content="#0f3d2b">
 <script defer src="https://app.merryshipmas.com/u.js" data-project="{{MS_PROJECT}}"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fbf6ee; color: #1d2a22; font: 17px/1.5 Inter, system-ui, sans-serif; padding: 24px; box-sizing: border-box; }
-  .card { max-width: 420px; width: 100%; background: #fffdf8; border: 1px solid #e6dccb; border-radius: 22px; padding: 32px 26px; text-align: center; }
-  .e { font-size: 44px; }
-  h1 { font: 700 30px/1.15 Fraunces, serif; margin: 10px 0 8px; }
-  p { color: #5d6b62; margin: 0 0 22px; }
-  a.btn { display: block; background: #1f4d36; color: #fff; text-decoration: none; font-weight: 600; padding: 16px; border-radius: 14px; font-size: 18px; }
-  .code { margin-top: 16px; font-size: 14px; color: #5d6b62; }
-  .code b { font-family: ui-monospace, Menlo, monospace; color: #1d2a22; }
+  :root { --wall: #0f3d2b; --paper: #fbfbf7; --ink: #14171a; --soft: #5a625c; --blue: #0a84ff;
+    --display: Archivo, "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; place-items: center; background: var(--wall); color: var(--ink); font: 17px/1.5 var(--display); padding: 24px; }
+  .hang { width: 100%; max-width: 380px; filter: drop-shadow(0 18px 16px rgba(0,0,0,.4)); transform: rotate(-1deg); }
+  .ticket { background: var(--paper); padding: 30px 24px 30px; text-align: center;
+    -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 7px repeat-x;
+            mask: linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 7px repeat-x; }
+  .mark { font: 900 26px/1 var(--display); font-stretch: 62%; letter-spacing: .03em; text-transform: uppercase; }
+  .sub { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--soft); margin-top: 4px; }
+  hr { border: 0; border-top: 1.5px dashed #111; margin: 16px 0; }
+  h1 { font: 850 40px/.95 var(--display); font-stretch: 70%; text-transform: uppercase; margin: 0 0 12px; text-wrap: balance; overflow-wrap: anywhere; }
+  p { color: var(--soft); margin: 0 0 20px; }
+  a.btn { display: block; background: var(--ink); color: var(--paper); text-decoration: none; font: 850 22px/1 var(--display); font-stretch: 70%; text-transform: uppercase; padding: 18px 12px; border-radius: 4px; }
+  a.btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .code { margin-top: 16px; font: 500 12.5px/1.6 var(--mono); text-transform: uppercase; color: var(--soft); }
+  .code b { color: var(--ink); }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="e">🍽️</div>
+  <div class="hang"><div class="ticket">
+    <div class="mark">Dishpatch</div>
+    <div class="sub">You're invited</div>
+    <hr>
     <h1>{{TITLE}}</h1>
     <p>Tap below and send the text that pops up. Then tell Dishpatch what you're bringing, in your own words.</p>
-    <a class="btn" href="{{JOIN_HREF}}">💬 Text DINNER {{CODE}}</a>
+    <a class="btn" href="{{JOIN_HREF}}">Text DINNER {{CODE}}</a>
     <div class="code">or text <b>DINNER {{CODE}}</b> to <b>{{NUMBER}}</b></div>
-  </div>
+  </div></div>
 </body>
 </html>
